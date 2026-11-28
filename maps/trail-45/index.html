@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+    <link rel="canonical" href="https://yehudab.com/maps/trail-45/" />
+
+    
+    <meta itemprop="name" content="מפת מקטע מס׳ 45 | בלוג פשוט">
+    <meta itemprop="description" content="צר עולמי כ  U+200A">
+
+    
+    <meta name="twitter:title" content="מפת מקטע מס׳ 45 | בלוג פשוט">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:description" content="צר עולמי כ  U+200A">
+    <meta name="twitter:site" content="@yehudab">
+    <meta name="twitter:creator" content="@yehudab">
+    <meta name="twitter:image:src" content="">
+
+    
+    <meta property="og:title" content="מפת מקטע מס׳ 45 | בלוג פשוט">
+    <meta property="og:description" content="צר עולמי כ  U+200A">
+    <meta property="og:image" content="https://yehudab.com/img/2022/12/blog-image.webp">
+    <meta property="og:url" content="https://yehudab.com/maps/trail-45/">
+    <meta property="og:site_name" content="בלוג פשוט">
+    <meta property="og:locale" content="he_il">
+    <meta property="og:type" content="website">
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2"/>
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <title data-pagefind-meta="title">
+      מפת מקטע מס׳ 45
+      
+       | בלוג פשוט</title>
+
+    <link rel="stylesheet" href="/assets/main.bundle.css">
+
+    <meta name="generator" content="Eleventy v3.1.7">
+
+    
+  </head>
+  <body class="flex flex-col min-h-screen">
+    <header>
+  <nav class="container mx-auto max-w-3xl px-8 pt-2 flex flex-wrap justify-between items-center">
+    <!-- Branding -->
+    <div>
+      <p class="site-title">
+        <a href="/">בלוג פשוט</a>
+      </p>
+      <p class="site-description">צר עולמי כ  U+200A</p>
+    </div>
+
+    <!-- Hamburger Button -->
+    <button id="menu-toggle" class="block md:hidden text-heading focus:outline-hidden">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+      </svg>
+    </button>
+
+    <!-- Navigation Links -->
+    <ul id="menu" class="hidden flex-col md:flex md:flex-row sm:w-1/4 w-full mt-6 md:mt-0 md:justify-between justify-evenly">
+      <li>
+        <a href="/blog/about" class="block md:inline-block">אודות</a>
+      </li>
+      <li>
+        <a href="/archive" class="block md:inline-block">ארכיון</a>
+      </li>
+      <li>
+        <a href="/blog/search" class="block md:inline-block">חיפוש</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+<div id="bthn" lang="he"></div>
+    <main class="container mx-auto max-w-3xl p-8 grow">
+      
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css"
+     integrity="sha256-kLaT2GOSpHechhsozzB+flnD+zUyjE2LlfWPgU04xyI="
+     crossorigin=""/>
+  <script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"
+     integrity="sha256-WBkoXOwTeyKclOHuWtc+i2uENFpDZ9YPdf5Hf+D7ewM="
+     crossorigin=""></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"
+     integrity="sha256-YU3qCpj/P06tdPBJGPax0bm6Q1wltfwjsho5TR4+TYc="
+     crossorigin=""/>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"
+     integrity="sha256-Hk4dIpcqOSb0hZjgyvFOP+cEmDXUKKNE/tT542ZbNQg="
+     crossorigin=""></script>
+  <h1 class="text-center">מפת קטע מס׳ 45 - נחל רום לנחל זוהר</h1>
+  <p class="text-center text-sm italic mb-6">לא מתאימה לצרכי לניווט</p>
+  <div id="map"></div>
+  <style>
+    html,body { height: 100%; }
+    main { min-height: 100%; }
+    #map { height: calc(100% - 7rem); }
+    /* Leaflet sets width: auto on marker images, with this specificity */
+    .leaflet-container .leaflet-marker-pane .photo-thumb img {
+      width: 56px;
+      height: 56px;
+      margin: 0;
+      object-fit: cover;
+      border: 2px solid #fff;
+      border-radius: 6px;
+      box-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
+    }
+    .photo-thumb span {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      min-width: 22px;
+      line-height: 22px;
+      text-align: center;
+      font-size: 12px;
+      color: #fff;
+      background: #ff7800;
+      border-radius: 11px;
+    }
+    .photo-popup { direction: rtl; }
+    .photo-popup img { width: 100%; margin: 0 0 0.5rem; }
+    .photo-popup p { margin: 0 0 0.25rem; font-weight: bold; text-align: right; }
+    .photo-popup a { display: block; text-align: right; }
+    /* Leaflet puts the close button on the right, which is where a Hebrew page starts */
+    .leaflet-container a.leaflet-popup-close-button { right: auto; left: 0; }
+    .leaflet-container .leaflet-popup-content { margin: 13px 20px 13px 24px; }
+
+  </style>
+  
+  <script>
+    let taril = {"type":"Feature","properties":{"name":"נחל רום לנחל זוהר"},"geometry":{"type":"LineString","coordinates":[[35.36495,31.17703],[35.36354,31.17773],[35.36223,31.17697],[35.36081,31.17791],[35.36032,31.17738],[35.35894,31.17796],[35.35634,31.1761],[35.35553,31.17439],[35.35696,31.17266],[35.35357,31.16812],[35.35454,31.16647],[35.35316,31.16764],[35.35332,31.16617],[35.34874,31.15752],[35.34905,31.15796],[35.34877,31.15578],[35.35021,31.15503],[35.34968,31.15411],[35.35065,31.15342],[35.35007,31.15274],[35.35108,31.15144],[35.34847,31.15074],[35.34634,31.15178],[35.348,31.15083],[35.35004,31.15126],[35.35392,31.15036],[35.3554,31.1483],[35.35812,31.14825],[35.3582,31.14701],[35.35889,31.14799],[35.36307,31.1488],[35.36456,31.14997],[35.3677,31.14916],[35.36965,31.14753]]}};
+    let baseStyle = {
+        "color": "#ff7800",
+        "weight": 5,
+        "opacity": 0.65
+    };
+    let secondStyle = {
+        "color": "#000000",
+        "weight": 1,
+        "opacity": 0.65
+    };
+    let map = L.map('map').setView([33.22966,35.61782], 13);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        }).addTo(map);
+    let feature = L.geoJSON(taril, { style: baseStyle}).addTo(map);
+    L.geoJSON(taril, { style: secondStyle}).addTo(map);
+    let bounds = feature.getBounds();
+
+    let photos = [{"id":"img/2026/11/shvil-45-5.jpg","src":"/img/2026/11/shvil-45-5.jpg","thumb":"/img/thumbs/2026/11/shvil-45-5.webp","caption":"קבוצת יסמין בנחל רום","lat":31.174594000000003,"lon":35.355656,"postTitle":"שביל ישראל 44+45 - מצדה, שנית","postUrl":"/blog/2026/11/israel-trail-44-45/#day-2"},{"id":"img/2026/11/shvil-45-3.jpg","src":"/img/2026/11/shvil-45-3.jpg","thumb":"/img/thumbs/2026/11/shvil-45-3.webp","caption":"שיחי צלף","lat":31.176711,"lon":35.357011,"postTitle":"שביל ישראל 44+45 - מצדה, שנית","postUrl":"/blog/2026/11/israel-trail-44-45/#day-2"},{"id":"img/2026/11/shvil-45-8.jpg","src":"/img/2026/11/shvil-45-8.jpg","thumb":"/img/thumbs/2026/11/shvil-45-8.webp","caption":"קבוצת יסמין - תצפית מהר יזרח לים המלח","lat":31.166475,"lon":35.354514,"postTitle":"שביל ישראל 44+45 - מצדה, שנית","postUrl":"/blog/2026/11/israel-trail-44-45/#day-2"},{"id":"img/2026/11/shvil-45-9.jpg","src":"/img/2026/11/shvil-45-9.jpg","thumb":"/img/thumbs/2026/11/shvil-45-9.webp","caption":"עמודים וארמונות מחוואר הלשון","lat":31.160303,"lon":35.350411,"postTitle":"שביל ישראל 44+45 - מצדה, שנית","postUrl":"/blog/2026/11/israel-trail-44-45/#day-2"},{"id":"img/2026/11/shvil-45-11.jpg","src":"/img/2026/11/shvil-45-11.jpg","thumb":"/img/thumbs/2026/11/shvil-45-11.webp","caption":"אלורה, סרג׳יו, אסטו פלאצה אה מצד זוהר","lat":31.151656,"lon":35.346294,"postTitle":"שביל ישראל 44+45 - מצדה, שנית","postUrl":"/blog/2026/11/israel-trail-44-45/#day-2"},{"id":"img/2026/11/shvil-45-12.jpg","src":"/img/2026/11/shvil-45-12.jpg","thumb":"/img/thumbs/2026/11/shvil-45-12.webp","caption":"ירידה קניונית בנחל זוהר","lat":31.1483,"lon":35.357392,"postTitle":"שביל ישראל 44+45 - מצדה, שנית","postUrl":"/blog/2026/11/israel-trail-44-45/#day-2"},{"id":"img/2026/11/shvil-45-13.jpg","src":"/img/2026/11/shvil-45-13.jpg","thumb":"/img/thumbs/2026/11/shvil-45-13.webp","caption":"גשר מעל כביש 90","lat":31.148342,"lon":35.361217,"postTitle":"שביל ישראל 44+45 - מצדה, שנית","postUrl":"/blog/2026/11/israel-trail-44-45/#day-2"},{"id":"img/2026/11/shvil-45-1.jpg","src":"/img/2026/11/shvil-45-1.jpg","thumb":"/img/thumbs/2026/11/shvil-45-1.webp","caption":"מקבלים את השבת בתחתית נחל רום","lat":31.177158,"lon":35.363994,"postTitle":"שביל ישראל 44+45 - מצדה, שנית","postUrl":"/blog/2026/11/israel-trail-44-45/#day-2"},{"id":"img/2026/11/shvil-45-2.jpg","src":"/img/2026/11/shvil-45-2.jpg","thumb":"/img/thumbs/2026/11/shvil-45-2.webp","caption":"עליה בקניון נחל רום","lat":31.177547,"lon":35.360561,"postTitle":"שביל ישראל 44+45 - מצדה, שנית","postUrl":"/blog/2026/11/israel-trail-44-45/#day-2"},{"id":"img/2026/11/shvil-45-4.jpg","src":"/img/2026/11/shvil-45-4.jpg","thumb":"/img/thumbs/2026/11/shvil-45-4.webp","caption":"צחי האלוף עוזר לכולם","lat":31.174594,"lon":35.355656,"postTitle":"שביל ישראל 44+45 - מצדה, שנית","postUrl":"/blog/2026/11/israel-trail-44-45/#day-2"},{"id":"img/2026/11/shvil-45-6.jpg","src":"/img/2026/11/shvil-45-6.jpg","thumb":"/img/thumbs/2026/11/shvil-45-6.webp","caption":"נחל יזרח","lat":31.167333,"lon":35.353736,"postTitle":"שביל ישראל 44+45 - מצדה, שנית","postUrl":"/blog/2026/11/israel-trail-44-45/#day-2"},{"id":"img/2026/11/shvil-45-7.jpg","src":"/img/2026/11/shvil-45-7.jpg","thumb":"/img/thumbs/2026/11/shvil-45-7.webp","caption":"תצפית לים המלח מהר יזרח","lat":31.166475,"lon":35.354514,"postTitle":"שביל ישראל 44+45 - מצדה, שנית","postUrl":"/blog/2026/11/israel-trail-44-45/#day-2"},{"id":"img/2026/11/shvil-45-10.jpg","src":"/img/2026/11/shvil-45-10.jpg","thumb":"/img/thumbs/2026/11/shvil-45-10.webp","caption":"ארמון בנחל יזרח","lat":31.158797,"lon":35.349414,"postTitle":"שביל ישראל 44+45 - מצדה, שנית","postUrl":"/blog/2026/11/israel-trail-44-45/#day-2"}];
+    function thumbIcon(photo, count) {
+        let html = document.createElement('div');
+        let img = document.createElement('img');
+        img.src = photo.thumb;
+        img.alt = '';
+        html.append(img);
+        if (count) {
+            let badge = document.createElement('span');
+            badge.textContent = count;
+            html.append(badge);
+        }
+        return L.divIcon({ className: 'photo-thumb' + thumbClass(photo), html, iconSize: [56, 56] });
+    }
+    function photoPopup(photo, marker) {
+        let popup = document.createElement('div');
+        popup.className = 'photo-popup';
+        let img = document.createElement('img');
+        img.src = photo.src;
+        img.alt = photo.caption;
+        img.addEventListener('load', () => marker.getPopup().update());
+        let caption = document.createElement('p');
+        caption.textContent = photo.caption;
+        caption.dir = 'auto';
+        popup.append(img, caption);
+        addEditorButtons(popup, photo, marker);
+        if (photo.postUrl) {
+            let link = document.createElement('a');
+            link.href = photo.postUrl;
+            link.textContent = photo.postTitle;
+            popup.append(link);
+        }
+        return popup;
+    }
+
+    function thumbClass() { return ''; }
+    function groupPhoto(markers) { return markers[0].options.photo; }
+    function addEditorButtons() {}
+
+    function showPhotos() {
+        let cluster = L.markerClusterGroup({
+            maxClusterRadius: 50,
+            spiderfyDistanceMultiplier: 2.5,
+            showCoverageOnHover: false,
+            iconCreateFunction: (group) => thumbIcon(groupPhoto(group.getAllChildMarkers()), group.getChildCount())
+        });
+        photos.forEach(photo => {
+            let marker = L.marker([photo.lat, photo.lon], {
+                icon: thumbIcon(photo),
+                photo,
+                title: photo.caption,
+                alt: photo.caption
+            });
+            marker.bindPopup(photoPopup(photo, marker), { minWidth: 280, maxWidth: 280 });
+            cluster.addLayer(marker);
+            bounds.extend(marker.getLatLng());
+        });
+        map.addLayer(cluster);
+        map.fitBounds(bounds, { padding: [30, 30] });
+    }
+    if (photos.length) {
+
+        showPhotos();
+
+    }
+    map.fitBounds(bounds, { padding: [30, 30] });
+  </script>
+
+    </main>
+    <footer class="bg-ink pb-10">
+  <p class="block text-center text-sm mb-6">
+    CC-BY-SA
+    <a href="/">
+      Yehuda Bar Nir
+    </a>
+    &bull; Built with <a href="https://www.11ty.dev/">11ty</a> 
+    &bull; Based on <a target="_blank" href="https://github.com/reeseschultz/11r">11r</a> by
+    <a target="_blank" href="https://reeseschultz.com">
+      Reese Schultz
+    </a>
+    &bull; אתר נגיש <a href="/blog/accessibility-statement/">הצהרת נגישות</a>
+    
+  </p>
+
+</footer>
+    
+    <script src="/assets/lib/cash.js"></script>
+    <script src="/assets/main.bundle.js"></script>
+    <script async src="https://ackee.yehudab.com/blog-utils.js" 
+      data-ackee-server="https://ackee.yehudab.com"
+      data-ackee-domain-id="9c5f49e5-e4a2-44dd-99bf-9f38e447246c"
+      data-ackee-opts='{ "ignoreLocalhost": true, "detailed": true, "ignoreOwnVisits": true }'></script>
+  </body>
+</html>
