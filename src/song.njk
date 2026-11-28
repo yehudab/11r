@@ -19,20 +19,7 @@ permalink: /songs/{{ key }}/
       <p class="song-artist mb-6">{{ song.artist }}</p>
     {%- endif %}
 
-    <ul class="song-services">
-      {%- if song.appleMusic %}
-        <li><a class="song-service" href="{{ song.appleMusic }}">Apple Music</a></li>
-      {%- endif %}
-      {%- if song.spotify %}
-        <li><a class="song-service" href="{{ song.spotify }}">Spotify</a></li>
-      {%- endif %}
-      {%- if song.youtube %}
-        <li><a class="song-service" href="{{ song.youtube }}">YouTube</a></li>
-      {%- endif %}
-      {%- if song.youtubeMusic %}
-        <li><a class="song-service" href="{{ song.youtubeMusic }}">YouTube Music</a></li>
-      {%- endif %}
-    </ul>
+    {%- include 'song-services.njk' %}
 
     {%- set songPosts = collections.postsWithoutDrafts | postsWithSong(key) %}
     {%- if songPosts.length %}

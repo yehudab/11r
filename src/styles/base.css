@@ -309,17 +309,26 @@ hr {
 }
 
 .song-services {
-  @apply flex flex-col gap-3 max-w-xs;
+  @apply flex flex-wrap gap-4;
 }
 
 .song-service {
-  @apply block text-center shadow-sm text-lg bg-accent text-ink font-bold py-2 px-4 rounded-sm;
+  @apply flex flex-col items-center gap-2 w-28 text-center text-sm text-body font-bold rounded-sm p-1;
 }
 
 .song-service:hover {
-  @apply bg-accent-soft;
+  @apply text-heading;
+}
+
+.song-service:hover .song-service-icon {
+  transform: scale(1.08);
 }
 
 .song-service:focus-visible {
-  @apply ring-3 outline-hidden;
+  @apply ring-3 ring-accent outline-hidden;
+}
+
+.song-service-icon {
+  @apply w-16 h-16;
+  transition: transform 0.15s;
 }
