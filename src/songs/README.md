@@ -21,7 +21,7 @@ This README isn't published (`.eleventy.js` ignores it).
    zemer-ahava-layam:
      name: זמר אהבה לים
      artist: התרנגולים
-     appleMusic: https://music.apple.com/il/album/1572508246?i=1572508248
+     appleMusic: https://music.apple.com/il/album/1465863886?i=1465863889
      spotify: https://open.spotify.com/track/0OhL7QyenOTcltPJTrvGS0
      youtube: https://www.youtube.com/watch?v=WVIjap9Ab8Q
      youtubeMusic: https://music.youtube.com/watch?v=WVIjap9Ab8Q
