@@ -302,3 +302,24 @@ hr {
   direction: rtl;
   font-family: var(--font-sans);
 }
+
+/* Song pages (src/song.njk) */
+.song-artist {
+  @apply text-xl text-muted;
+}
+
+.song-services {
+  @apply flex flex-col gap-3 max-w-xs;
+}
+
+.song-service {
+  @apply block text-center shadow-sm text-lg bg-accent text-ink font-bold py-2 px-4 rounded-sm;
+}
+
+.song-service:hover {
+  @apply bg-accent-soft;
+}
+
+.song-service:focus-visible {
+  @apply ring-3 outline-hidden;
+}

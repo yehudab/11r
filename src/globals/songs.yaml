@@ -1,0 +1,15 @@
+# Songs linked from trail posts. A post lists a song by its key in `trailSongs`,
+# and the site builds a page for it at /songs/<key>/ with a button per service.
+# Every service link is optional; a song with none still gets a page.
+#
+# key:
+#   name: שם השיר
+#   artist: שם האמן
+#   appleMusic: https://music.apple.com/...
+#   spotify: https://open.spotify.com/track/...
+#   youtube: https://www.youtube.com/watch?v=...
+
+zemer-ahava-layam:
+  name: זמר אהבה לים
+  artist: התרנגולים
+  appleMusic: https://music.apple.com/il/album/1572508246?i=1572508248
