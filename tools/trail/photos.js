@@ -25,21 +25,39 @@ export function parsePost(text) {
     const data = yamlLoad(match[1]);
     if (data.draft || data.status !== "publish") return null;
 
+    // A multi-day post marks where each day starts with <div id="day-N"></div>.
+    // Photos after a marker link to it; the first day's photos link to the top of the post.
     const images = new Map();
-    for (const [, alt, src, title] of match[2].matchAll(/!\[([^\]]*)\]\(\/?(img\/[^\s)]+)(?:\s+"([^"]*)")?\)/g)) {
-        if (!images.has(src)) images.set(src, { src, caption: title || alt });
+    const anchors = [];
+    let anchor = null;
+    for (const [, id, day, alt, src, title] of match[2].matchAll(/id="(day-(\d+))"|!\[([^\]]*)\]\(\/?(img\/[^\s)]+)(?:\s+"([^"]*)")?\)/g)) {
+        if (id) {
+            anchors.push(id);
+            anchor = day === "1" ? null : id;
+        } else if (!images.has(src)) {
+            images.set(src, { src, caption: title || alt, ...(anchor && { anchor }) });
+        }
     }
     // The group photo at the end of the post, one per section in a multi-section post
     [data.trailEndImage].flat().forEach((image, index) => {
         const src = image?.replace(/^\//, "");
-        if (src && !images.has(src)) images.set(src, { src, caption: [data.trailEndImageAlt].flat()[index] || "" });
+        if (src && !images.has(src)) images.set(src, { src, caption: [data.trailEndImageAlt].flat()[index] || "", end: true });
     });
     return {
         title: data.title,
         maps: (data.trailMaps || data.trailSerial).map(mapId),
         images: [...images.values()],
+        anchors,
     };
 }
+
+// The marker of the day a map was walked on, in a multi-day post that has one
+export function dayAnchor(post, number) {
+    const day = post.maps.indexOf(number) + 1;
+    return day > 1 && post.anchors.includes(`day-${day}`) ? `day-${day}` : null;
+}
+
+const withAnchor = (url, anchor) => (anchor ? `${url}#${anchor}` : url);
 
 function coordinatesOf(geometry) {
     return geometry.type === "LineString" ? geometry.coordinates : geometry.coordinates.flat();
@@ -124,13 +142,15 @@ export async function collectPhotos(root, maps, { decisions = {}, editor = false
     const tracks = Object.fromEntries(Object.entries(maps).map(([number, geometry]) => [number, coordinatesOf(geometry)]));
     const photos = Object.fromEntries(Object.keys(maps).map((number) => [number, []]));
     const inPosts = new Set();
+    const postOfMap = {}; // { map number: { postTitle, postUrl } } of the published posts
 
     for (const file of await listPosts(postsDir)) {
         const post = parsePost(await fs.readFile(file, "utf-8"));
         if (!post) continue;
         const postTracks = Object.fromEntries(post.maps.filter((number) => tracks[number]).map((number) => [number, tracks[number]]));
         const postUrl = `/blog/${path.relative(postsDir, file).replace(/\.md$/, "")}/`;
-        for (const { src, caption } of post.images) {
+        for (const number of post.maps) postOfMap[number] ??= { postTitle: post.title, postUrl: withAnchor(postUrl, dayAnchor(post, number)) };
+        for (const { src, caption, anchor, end } of post.images) {
             inPosts.add(src);
             if (!editor && decisions[src] === "trash") continue;
             const location = await readLocation(path.join(root, src));
@@ -138,14 +158,16 @@ export async function collectPhotos(root, maps, { decisions = {}, editor = false
             if (!number) continue;
             const thumb = webp(src.replace(/^img\//, ""));
             await makeThumb(path.join(root, src), path.join(root, THUMBS_DIR, thumb));
-            photos[number].push({ id: src, src: `/${src}`, thumb: `/img/thumbs/${thumb}`, caption, ...location, postTitle: post.title, postUrl });
+            photos[number].push({ id: src, src: `/${src}`, thumb: `/img/thumbs/${thumb}`, caption, ...location,
+                postTitle: post.title, postUrl: withAnchor(postUrl, end ? dayAnchor(post, number) : anchor) });
         }
     }
-    // Photos kept for the map alone. Once a post uses one, the post's entry above takes over.
+    // Photos kept for the map alone, linked to their section's post if it has one.
+    // Once a post uses one, the post's entry above takes over.
     const mapPhotos = await readMapPhotos(root);
     for (const [number, list] of Object.entries(mapPhotos)) {
         if (!photos[number]) continue;
-        for (const { src } of list) {
+        for (const { src, caption = "" } of list) {
             if (inPosts.has(src) || (!editor && decisions[src] === "trash")) continue;
             const location = await readLocation(path.join(root, src));
             if (!location) {
@@ -154,7 +176,7 @@ export async function collectPhotos(root, maps, { decisions = {}, editor = false
             }
             const thumb = webp(src.replace(/^img\//, ""));
             await makeThumb(path.join(root, src), path.join(root, THUMBS_DIR, thumb));
-            photos[number].push({ id: src, src: `/${src}`, thumb: `/img/thumbs/${thumb}`, caption: "", ...location });
+            photos[number].push({ id: src, src: `/${src}`, thumb: `/img/thumbs/${thumb}`, caption, ...location, ...postOfMap[number] });
         }
     }
     const published = new Set(Object.values(mapPhotos).flat().map((photo) => photo.from));

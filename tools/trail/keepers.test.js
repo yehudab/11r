@@ -60,3 +60,31 @@ test("published keepers are on the site's map, replace their candidate, and can 
     const trashed = await collectPhotos(root, maps, { ...options, decisions: { [src]: "trash" } });
     assert.equal(trashed["32"].length, 0);
 });
+
+test("a photo kept for the map alone shows its caption", async () => {
+    const { root } = await setup();
+    await fs.mkdir(path.join(root, "img/2026/11"), { recursive: true });
+    await fs.copyFile(geotagged, path.join(root, "img/2026/11/shvil-32-1.jpg"));
+    await fs.writeFile(path.join(root, "tools/trail/map-photos.json"), JSON.stringify({
+        32: [{ src: "img/2026/11/shvil-32-1.jpg", caption: "זריחה" }],
+    }));
+    const maps = { 32: { type: "LineString", coordinates: [[35, 32]] } };
+    const site = await collectPhotos(root, maps, { candidateThumbsDir: path.join(root, "thumbs") });
+    assert.equal(site["32"][0].caption, "זריחה");
+});
+
+test("a photo kept for the map alone links to its section's post", async () => {
+    const { root } = await setup();
+    await fs.mkdir(path.join(root, "img/2026/11"), { recursive: true });
+    await fs.copyFile(geotagged, path.join(root, "img/2026/11/shvil-32-1.jpg"));
+    await fs.writeFile(path.join(root, "tools/trail/map-photos.json"), JSON.stringify({
+        32: [{ src: "img/2026/11/shvil-32-1.jpg", caption: "זריחה" }],
+    }));
+    await fs.mkdir(path.join(root, "src/posts/2026/11"), { recursive: true });
+    await fs.writeFile(path.join(root, "src/posts/2026/11/israel-trail-32.md"),
+        "---\ntitle: שביל 32\nstatus: publish\ntrailSerial: [32]\n---\n");
+    const maps = { 32: { type: "LineString", coordinates: [[35, 32]] } };
+    const [photo] = (await collectPhotos(root, maps, { candidateThumbsDir: path.join(root, "thumbs") }))["32"];
+    assert.equal(photo.postUrl, "/blog/2026/11/israel-trail-32/");
+    assert.equal(photo.postTitle, "שביל 32");
+});
