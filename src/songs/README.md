@@ -37,16 +37,23 @@ This README isn't published (`.eleventy.js` ignores it).
 
 ## Linking a song from a post
 
-List the song's key in the post's `trailSongs` front matter, one item per day of
-the post:
+List the songs in the post's `trailSongs` front matter, by key. Each item is one
+day of the post, in the same order as `trailSerial`:
 
 ```yaml
-trailSongs: ["zemer-ahava-layam"]
+trailSongs: ["zemer-ahava-layam"]                  # one day, one song
+trailSongs: ["song-a", "song-b"]                   # one song on each of two days
+trailSongs: [["song-a", "song-b"], "song-c"]       # two songs on day 1, one on day 2
+trailSongs: ["song-a", null, "song-c"]             # no songs on day 2
 ```
 
-The post's summary table then shows a "שירים ששמענו:" row. Each entry is the
-song's name plus a 🔊 link to its page. The song's page lists the posts that
-link to it.
+In a single-day post, a flat list such as `["song-a", "song-b"]` puts all the
+songs on that day. Skipped days at the end can be left out. More days of songs
+than the post has fails the build.
+
+The post's summary table then shows a "שירים ששמענו:" row with a cell per
+day. Each song in the cell is its name plus a 🔊 link to its page. The song's
+page lists the posts that link to it.
 
 Every entry must be a key in `songs.yaml`. Anything else, such as an old
 `"[name](https://song.link/...)"` link, fails the build with an error.
