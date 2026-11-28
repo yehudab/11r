@@ -29,6 +29,9 @@ permalink: /songs/{{ key }}/
       {%- if song.youtube %}
         <li><a class="song-service" href="{{ song.youtube }}">YouTube</a></li>
       {%- endif %}
+      {%- if song.youtubeMusic %}
+        <li><a class="song-service" href="{{ song.youtubeMusic }}">YouTube Music</a></li>
+      {%- endif %}
     </ul>
 
     {%- set songPosts = collections.postsWithoutDrafts | postsWithSong(key) %}
