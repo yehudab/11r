@@ -5,7 +5,7 @@ pagination:
   alias: key
 eleventyComputed:
   title: "{{ songs[key].name }}"
-  excerpt: "{{ songs[key].name }} – {{ songs[key].artist }}"
+  excerpt: "{{ songs[key].name }} – {{ [songs[key].artist, songs[key].year] | select | join(', ') }}"
 permalink: /songs/{{ key }}/
 ---
 
@@ -15,8 +15,8 @@ permalink: /songs/{{ key }}/
   {%- set song = songs[key] %}
   <div class="song">
     <h1 class="mb-1">{{ song.name }}</h1>
-    {%- if song.artist %}
-      <p class="song-artist mb-6">{{ song.artist }}</p>
+    {%- if song.artist or song.year %}
+      <p class="song-artist mb-6">{{ [song.artist, song.year] | select | join(" · ") }}</p>
     {%- endif %}
 
     {%- include 'song-services.njk' %}

@@ -1,10 +1,12 @@
 # Songs linked from trail posts. A post lists a song by its key in `trailSongs`,
 # and the site builds a page for it at /songs/<key>/ with a button per service.
+# How to add a song: src/songs/README.md
 # Every service link is optional; a song with none still gets a page.
 #
 # key:
 #   name: שם השיר
 #   artist: שם האמן
+#   year: 1967   # when the song first came out, not the album the link is on
 #   appleMusic: https://music.apple.com/...
 #   spotify: https://open.spotify.com/track/...
 #   youtube: https://www.youtube.com/watch?v=...

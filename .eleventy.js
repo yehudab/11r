@@ -48,6 +48,8 @@ export default function (config) {
   config.addFilter('postsWithSong', postsWithSong);
   config.addFilter('readingTime', readingTime);
 
+  config.ignores.add('src/songs/README.md'); // Docs, not a page
+
   config.amendLibrary('md', (md) => md.use(imageFigures));
 
   config.addPassthroughCopy({
