@@ -5,7 +5,7 @@ import path from "node:path";
 
 export const MAP_PHOTOS_FILE = "tools/trail/map-photos.json";
 
-// { map number: [{ src, from }] }: src is the published photo, from its candidate's id
+// { map number: [{ src, from, caption? }] }: src is the published photo, from its candidate's id
 export async function readMapPhotos(root) {
     try {
         return JSON.parse(await fs.readFile(path.join(root, MAP_PHOTOS_FILE), "utf-8"));

@@ -39,6 +39,8 @@ let legs = {
   40: {trailDistance: [14.1]},
   41: {trailDistance: [10.3]},
   43: {trailDistance: [10.6]},
+  44: {trailDistance: [11.6]},
+  45: {trailDistance: [8.6]},
 };
 
 let total = Object.values(legs).reduce((sum, leg) => {

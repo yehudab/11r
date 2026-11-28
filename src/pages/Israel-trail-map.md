@@ -1,7 +1,7 @@
 ---
 title: שביל ישראל - ראשי
 date: '2022-09-27T20:00:00+03:00'
-lastUpdate: '2026-10-24T15:57:16.741+00:00'
+lastUpdate: '2026-11-26T19:26:32.431+00:00'
 status: publish
 path: Israel-trail-map
 author: יהודה
@@ -75,6 +75,11 @@ includeTrailStats: true
 
 #### עונה 5 - 2026-2027
 41. [לֶךְ לְךָ](/blog/2026/10/israel-trail-41)
+
+<!-- 42-43 were hiked in season 4 -->
+
+44. [מצדה, שנית - יום 1](/blog/2026/11/israel-trail-44-45)
+45. [מצדה, שנית - יום 2](/blog/2026/11/israel-trail-44-45#day-2)
 
 ---
 

@@ -5,7 +5,7 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { feature } from "topojson-client";
-import { parsePost, mapOf, collectPhotos } from "./photos.js";
+import { parsePost, mapOf, collectPhotos, dayAnchor } from "./photos.js";
 import os from "node:os";
 import sharp from "sharp";
 
@@ -118,4 +118,14 @@ test("candidates are only for the editor, on the map of their folder", async () 
     const candidates = editor["17"].filter((photo) => photo.candidate);
     assert.deepEqual(candidates.map((photo) => photo.id), ["backfill/section-17/tagged.jpg"]);
     assert.equal(candidates[0].thumb, "/backfill/thumbs/section-17/tagged.webp");
+});
+
+test("photos of a multi-day post link to the marker of the day they appear in", () => {
+    const parsed = parsePost(post("trailSerial: [44, 45]\ntrailEndImage: [img/e.jpg]",
+        '![a](/img/a.jpg)\n\n<div id="day-2"></div>\n\n![b](/img/b.jpg)\n'));
+    assert.deepEqual(parsed.anchors, ["day-2"]);
+    assert.deepEqual(parsed.images.map((image) => image.anchor), [undefined, "day-2", undefined]);
+    assert.equal(dayAnchor(parsed, "44"), null);
+    assert.equal(dayAnchor(parsed, "45"), "day-2");
+    assert.equal(dayAnchor(parsePost(post("trailSerial: [23, 24]")), "24"), null, "no marker, no link to it");
 });
