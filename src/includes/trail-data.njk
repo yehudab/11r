@@ -109,7 +109,7 @@
         <tr>
             <td>שירים ששמענו:</td>
             {% for song in data.trailSongs | parseSongs(songs) %}
-                <td>{{ song.name }} <a href="{{song.url}}"{% if not song.url.startsWith("/") %} target="_blank"{% endif %}>🔊</a></td>
+                <td>{{ song.name }} <a href="{{song.url}}">🔊</a></td>
             {% endfor %}
         </tr>
         {% endif %}

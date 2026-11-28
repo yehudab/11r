@@ -48,9 +48,8 @@ The post's summary table then shows a "שירים ששמענו:" row. Each entry
 song's name plus a 🔊 link to its page. The song's page lists the posts that
 link to it.
 
-Old entries in the form `"[name](https://song.link/...)"` still work and link to
-that URL. To move one to a song page, add the song to `songs.yaml` and replace
-the entry with its key.
+Every entry must be a key in `songs.yaml`. Anything else, such as an old
+`"[name](https://song.link/...)"` link, fails the build with an error.
 
 ## Checking
 

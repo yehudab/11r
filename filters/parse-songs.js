@@ -1,14 +1,10 @@
-// A trail post's `trailSongs` entry is either a key of the `songs` data
-// (linked to its own page) or an old-style markdown link like "[name](url)".
+// A trail post's `trailSongs` lists songs by their key in the `songs` data
+// (src/globals/songs.yaml); each links to the song's own page.
 export default function (trailSongs, songs = {}) {
   return trailSongs.map(song => {
-    if (Object.hasOwn(songs, song)) {
-      return { name: songs[song].name, url: `/songs/${song}/` };
+    if (!Object.hasOwn(songs, song)) {
+      throw new Error(`trailSongs: "${song}" isn't a song in src/globals/songs.yaml (see src/songs/README.md)`);
     }
-    const matches = /\[([^\]]+)\]\(([^)]+)\)/.exec(song);
-    if (matches) {
-      return { name: matches[1], url: matches[2] };
-    }
-    return { name: "***", url: "/" };
+    return { name: songs[song].name, url: `/songs/${song}/` };
   });
 };
