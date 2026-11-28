@@ -15,6 +15,7 @@ import postsByYear from "./filters/posts-by-year.js";
 import getYears from "./filters/get-years.js";
 import postYear from "./filters/post-year.js";
 import parseSongs from "./filters/parse-songs.js";
+import postsWithSong from "./filters/posts-with-song.js";
 import readingTime from "./filters/reading-time.js";
 import imageFigures from "./markdown/image-figures.js";
 import { photoEditorMiddleware } from "./tools/trail/photo-editor.js";
@@ -44,7 +45,10 @@ export default function (config) {
   config.addFilter('getYears', getYears);
   config.addFilter('postYear', postYear);
   config.addFilter('parseSongs', parseSongs);
+  config.addFilter('postsWithSong', postsWithSong);
   config.addFilter('readingTime', readingTime);
+
+  config.ignores.add('src/songs/README.md'); // Docs, not a page
 
   config.amendLibrary('md', (md) => md.use(imageFigures));
 

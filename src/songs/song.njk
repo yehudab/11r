@@ -1,0 +1,34 @@
+---
+pagination:
+  data: songs
+  size: 1
+  alias: key
+eleventyComputed:
+  title: "{{ songs[key].name }}"
+  excerpt: "{{ songs[key].name }} – {{ [songs[key].artist, songs[key].year] | select | join(', ') }}"
+permalink: /songs/{{ key }}/
+---
+
+{% extends 'page.njk' %}
+
+{% block body %}
+  {%- set song = songs[key] %}
+  <div class="song">
+    <h1 class="mb-1">{{ song.name }}</h1>
+    {%- if song.artist or song.year %}
+      <p class="song-artist mb-6">{{ [song.artist, song.year] | select | join(" · ") }}</p>
+    {%- endif %}
+
+    {%- include 'song-services.njk' %}
+
+    {%- set songPosts = collections.postsWithoutDrafts | postsWithSong(key) %}
+    {%- if songPosts.length %}
+      <p class="mt-8 mb-2">שמענו אותו ב:</p>
+      <ul class="song-posts">
+        {%- for post in songPosts %}
+          <li><a href="{{ post.url | url }}">{{ post.data.title }}</a></li>
+        {%- endfor %}
+      </ul>
+    {%- endif %}
+  </div>
+{% endblock %}

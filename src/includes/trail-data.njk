@@ -108,8 +108,14 @@
         {% if (data.trailSongs) %}
         <tr>
             <td>שירים ששמענו:</td>
-            {% for song in data.trailSongs | parseSongs %}
-                <td>{{ song.name }} <a href="{{song.url}}" target="_blank">🔊</a></td>
+            {#- One cell per day; a day can have several songs, or none #}
+            {% for daySongs in data.trailSongs | parseSongs(songs, data.trailSerial | length) %}
+                <td>
+                    {%- for song in daySongs %}
+                        {%- if not loop.first %}<br>{% endif %}
+                        {{ song.name }} <a href="{{song.url}}">🔊</a>
+                    {%- endfor %}
+                </td>
             {% endfor %}
         </tr>
         {% endif %}

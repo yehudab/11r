@@ -1,0 +1,22 @@
+# Songs linked from trail posts. A post lists a song by its key in `trailSongs`,
+# and the site builds a page for it at /songs/<key>/ with a button per service.
+# How to add a song: src/songs/README.md
+# Every service link is optional; a song with none still gets a page.
+#
+# key:
+#   name: שם השיר
+#   artist: שם האמן
+#   year: 1967   # when the song first came out, not the album the link is on
+#   appleMusic: https://music.apple.com/...
+#   spotify: https://open.spotify.com/track/...
+#   youtube: https://www.youtube.com/watch?v=...
+#   youtubeMusic: https://music.youtube.com/watch?v=...
+
+zemer-ahava-layam:
+  name: זמר אהבה לים
+  artist: התרנגולים
+  year: 1961
+  appleMusic: https://music.apple.com/il/album/1465863886?i=1465863889
+  spotify: https://open.spotify.com/track/0OhL7QyenOTcltPJTrvGS0
+  youtube: https://www.youtube.com/watch?v=WVIjap9Ab8Q
+  youtubeMusic: https://music.youtube.com/watch?v=WVIjap9Ab8Q
