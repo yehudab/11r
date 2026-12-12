@@ -4,7 +4,7 @@
   <subtitle>צר עולמי כ U+200A</subtitle>
   <link href="https://yehudab.com/feed.xml" rel="self"/>
   <link href="https://yehudab.com/"/>
-  <updated>2026-11-21T15:00:00Z</updated>
+  <updated>2026-12-12T13:00:00Z</updated>
   <id>https://yehudab.com/</id>
   <author>
     <name>יהודה בר ניר</name>
@@ -1799,5 +1799,70 @@ Tabor stands solitary and alone, a giant sentinel above the Plain of Esdraelon. 
 &lt;figure&gt;&lt;img src=&quot;https://yehudab.com/img/2026/11/shvil-45-11.jpg&quot; alt=&quot;אלורה, סרג׳יו, אסטו פלאצה אה מצד זוהר&quot; /&gt;&lt;figcaption aria-hidden=&quot;true&quot;&gt;אלורה, סרג׳יו, אסטו פלאצה אה מצד זוהר&lt;/figcaption&gt;&lt;/figure&gt;
 &lt;p&gt;חוזרים למורד נחל זוהר שמתחיל להתחפר כאן בתוך קניון מרשים. כאן אפשר לרדת ברגל, והדרך מובילה אותנו עד להתרחבות הנחל מתחת לגשר המרשים של כביש 90. מכאן דרך קצרה למכוניות.&lt;/p&gt;
 &lt;figure&gt;&lt;img src=&quot;https://yehudab.com/img/2026/11/shvil-45-12.jpg&quot; alt=&quot;ירידה קניונית בנחל זוהר&quot; /&gt;&lt;figcaption aria-hidden=&quot;true&quot;&gt;ירידה קניונית בנחל זוהר&lt;/figcaption&gt;&lt;/figure&gt;</content>
+    </entry>
+    
+    <entry>
+      <title>רק שניה, שוב</title>
+      <link href="https://yehudab.com/blog/2026/12/just-a-second-again/"/>
+      <updated>2026-12-12T13:00:00Z</updated>
+      <id>https://yehudab.com/blog/2026/12/just-a-second-again/</id>
+      <content type="html">&lt;p&gt;לפני כמעט עשור כתבתי &lt;a href=&quot;https://yehudab.com/blog/2017/07/just-a-second/&quot;&gt;פוסט על השניה&lt;/a&gt; שאחרי 03:14:07 ב-19 בינואר 2038, שבה מונה השניות של יוניקס עובר את 2 בחזקת 31, ומחשבי לינוקס של 32 ביט כבר לא יודעים להציג את הזמן. הדוגמה שלי הייתה ה-Raspberry Pi שמפעיל את מערכת ההשקיה בגינה, ושאלתי אם הוא ישרוד עד 2038.&lt;/p&gt;
+&lt;p&gt;אז הוא עדיין שורד בשנת 2026 ולא מראה שהוא הולך לשום מקום. מערכת ההפעלה שעליו, לעומת זאת, לא הייתה שורדת עוד הרבה. בזמן שכתבתי את הפוסט הקודם היו &amp;quot;קצת יותר מ-20 שנה&amp;quot; עד התאריך הגורלי. היום נשארו קצת יותר מ-11. המונה יעבור בקרוב את ה-1.8 מיליארד.&lt;/p&gt;
+&lt;p&gt;הפעם לא עשיתי את העבודה לבד. ביקשתי מקלוד לעשות את רוב העבודה מול המחשב, ואני עשיתי את מה שדרש ידיים, סיסמאות או החלטות.&lt;/p&gt;
+&lt;h2&gt;מה היה שם&lt;/h2&gt;
+&lt;p&gt;ביקשתי מ-Claude למצוא את ה-Pi ברשת הביתית ולבדוק מה רץ עליו. מה ש-Claude מצא:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;מחשב Raspberry Pi Zero W, עם מעבד ARMv6 של 32 ביט, ועליו לוח OpenSprinkler Pi, וכרטיס SD של 4GB מלא ב-91%.&lt;/li&gt;
+&lt;li&gt;מערכת ההפעלה: Raspbian 8 ‏&amp;quot;Jessie&amp;quot; מ-2017, ליבה 4.4, ‏glibc 2.19.&lt;/li&gt;
+&lt;li&gt;גרסת OpenSprinkler ‏2.1.7 מאפריל 2017, שעלתה מסקריפט init.d ישן.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;והבדיקה מהפוסט הקודם עדיין נכשלה כמו אז:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;$ date --date=&#39;@2147483648&#39;
+date: invalid date &#39;@2147483648&#39;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h2&gt;64 ביט? לא בדיוק&lt;/h2&gt;
+&lt;p&gt;הפתרון המתבקש הוא לעבור למערכת 64 ביט. אבל, כמו ש-Claude ציין, עם מעבד של 32 ביט ה-Pi Zero W לא יכול להריץ אף גרסה של Raspberry Pi OS ב-64 ביט. החלפת חומרה הייתה אפשרות, אבל מתברר שאין בה צורך.&lt;/p&gt;
+&lt;p&gt;הבעיה מעולם לא הייתה רוחב המעבד, אלא הגודל של &lt;code&gt;time_t&lt;/code&gt;, הטיפוס שבו לינוקס שומרת זמן. במשך שנים הוא היה 32 ביט במערכות 32 ביט, ושינוי שלו שובר תאימות לכל ספריה שמעבירה זמן בממשק שלה. דביאן בחרה לעשות את זה בכל זאת: ב&lt;a href=&quot;https://www.debian.org/releases/trixie/release-notes/whats-new.en.html#bit-time-t-abi-transition&quot;&gt;מעבר t64&lt;/a&gt; היא בנתה מחדש מאות ספריות עם &lt;code&gt;time_t&lt;/code&gt; של 64 ביט גם בארכיטקטורות 32 ביט. התוצאה הגיעה ב-Debian 13 ‏&amp;quot;Trixie&amp;quot;, ואיתה גם Raspberry Pi OS שמבוססת עליה. לכן Claude המליץ על Raspberry Pi OS Lite ‏(32-bit) מבוססת Trixie, ואני הסכמתי.&lt;/p&gt;
+&lt;p&gt;ולמה Jessie ו-Trixie? כל גרסאות דביאן נקראות על שם דמויות מ&amp;quot;צעצוע של סיפור&amp;quot;. Jessie היא הקאובוי-גירל האדומה מהסרט השני, ו-Trixie היא הטריצרטופס הכחולה מהסרט השלישי. כלומר, כדי להציל את מחשב ההשקיה מהעתיד, החלפנו את הקאובוי בדינוזאור. ומי שמחפש את הגרסה הלא-יציבה של דביאן ימצא שהיא נקראת תמיד Sid, על שם הילד מהשכנים שמפרק צעצועים. לפחות מישהו שם יודע לתת שמות.&lt;/p&gt;
+&lt;h2&gt;השדרוג&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;גיבוי.&lt;/strong&gt; התקנתי מפתח SSH על ה-Pi (זה דרש את הסיסמה הישנה), וביקשתי מ-Claude לגבות למחשב שלי את ספריית התוכנה, קבצי הנתונים וכל הלוגים.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;ייצוא ההגדרות.&lt;/strong&gt; ייצאתי את ההגדרות מממשק הווב של OpenSprinkler (Export Configuration). זה חיוני, כי הגרסה החדשה של התוכנה לא יודעת לקרוא את קבצי ההגדרות של 2.1.7.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;כרטיס חדש.&lt;/strong&gt; ביקשתי מ-Claude להתקין את Raspberry Pi Imager, ובעזרתו צרבתי Raspberry Pi OS Lite ‏(32-bit) על כרטיס SD חדש של 32GB מסוג high endurance, כולל הגדרות ה-Wi-Fi והמשתמש. הכרטיס הישן נשאר כמו שהוא, למקרה שצריך לחזור אחורה.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;כתובת קבועה.&lt;/strong&gt; אחרי הפסקות חשמל ה-Pi קיבל כתובת IP אחרת. ביקשתי מ-Claude לברר למה. מה ש-Claude מצא: לא הייתה לו הקצאה קבועה בראוטר, והראוטר שוכח את ההקצאות כשהוא עושה ריסטארט. ביקשתי מ-Claude להוסיף הקצאה קבועה בממשק של הראוטר.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;החלפה.&lt;/strong&gt; ביקשתי מ-Claude למשוך את הלוגים בפעם האחרונה, לעצור את התוכנה הישנה ולכבות את ה-Pi באופן מסודר. אחר כך החלפתי את הכרטיס והדלקתי.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;בדיקה לפני הכל.&lt;/strong&gt; עוד לפני שהתקנו משהו, ביקשתי מ-Claude לוודא שהזמן באמת 64 ביט:&lt;/li&gt;
+&lt;/ol&gt;
+&lt;pre&gt;&lt;code&gt;$ date --date=&#39;@2147483648&#39;
+Tue 19 Jan 03:14:08 UTC 2038
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;כדי לבדוק גם את מה שתוכנות C רואות, ביקשתי מ-Claude לכתוב &lt;a href=&quot;https://gist.github.com/yehudab/8ad3a1ec248dcf1c755f4a1b8fb8cfe8&quot;&gt;תוכנית בדיקה קטנה&lt;/a&gt; שמדפיסה את גודל &lt;code&gt;time_t&lt;/code&gt; ומפרמטת את 2³¹−1 ואת השניה שאחריה, ולהריץ אותה על שתי המערכות. ב-Jessie הישנה:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;sizeof(time_t) = 4 bytes (32 bits)
+2147483648  -&amp;gt;  Fri 13 Dec 1901 20:45:52 UTC
+FAIL
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;כלומר, השניה הבאה אחרי 2038 היא בדצמבר 1901. וב-Trixie החדשה:&lt;/p&gt;
+&lt;figure&gt;&lt;img src=&quot;https://yehudab.com/img/2026/12/y2k38-64-bit-sprinkler.png&quot; alt=&quot;2038 on 32 bit Linux with 64 bit time_t&quot; /&gt;&lt;figcaption aria-hidden=&quot;true&quot;&gt;2038 on 32 bit Linux with 64 bit time_t&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;מה ש-Claude מצא: ה-gcc של Raspbian מגדיר כברירת מחדל &lt;code&gt;_TIME_BITS=64&lt;/code&gt;, כך שכל קוד שמקמפלים על המכונה מקבל &lt;code&gt;time_t&lt;/code&gt; של 64 ביט בלי לעשות כלום.&lt;/p&gt;
+&lt;ol start=&quot;7&quot;&gt;
+&lt;li&gt;&lt;strong&gt;התוכנה.&lt;/strong&gt; ביקשתי מ-Claude לעדכן את המערכת, להוריד את קוד המקור של OpenSprinkler בגרסה 2.2.1 (מנובמבר 2026) ולקמפל אותו על ה-Pi עם &lt;code&gt;build.sh ospi&lt;/code&gt;. הסקריפט מתקין את התלויות, מפעיל I2C, מקמפל (כ-10 דקות על Pi Zero) ומתקין שירות systemd.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;ייבוא ההגדרות.&lt;/strong&gt; ייבאתי את קובץ ההגדרות דרך הממשק החדש. לרגע נראה שתוכניות ההשקיה נעלמו, אבל מה ש-Claude מצא כשבדק את קבצי הנתונים: כל 9 התוכניות הגיעו. הן פשוט מושבתות בחורף, והממשק מסתיר תוכניות מושבתות. הסיסמה של המכשיר לא עוברת בייצוא (בכוונה), אז החלפתי אותה ידנית.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;בדיקת ברזים.&lt;/strong&gt; הפעלתי ידנית, לדקה אחת, כל אחד מ-4 הברזים שבשימוש (2 מדשאות ו-2 קווי טפטוף), ועמדתי בגינה לראות שהם נפתחים. כולם עבדו.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;ריסטארט.&lt;/strong&gt; ביקשתי מ-Claude לבדוק שהכל עולה מחדש אחרי כיבוי. OpenSprinkler חזר תוך כ-2 דקות, והאפליקציה בטלפון התחברה לכתובת הרגילה בלי שינויים.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2&gt;מה ש-Claude מצא בדרך&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;גם התוכנה צריכה את זה.&lt;/strong&gt; ביקשתי מ-Claude לבדוק את הקוד של OpenSprinkler מול בעיית 2038. מה ש-Claude מצא: הקוד שומר זמן כ-&lt;code&gt;uint32_t&lt;/code&gt; לא מסומן, מה שטוב עד 2106. אבל לחישובי לוח שנה הוא ממיר ל-&lt;code&gt;time_t&lt;/code&gt; וקורא ל-&lt;code&gt;gmtime&lt;/code&gt;/&lt;code&gt;localtime&lt;/code&gt;. עם &lt;code&gt;time_t&lt;/code&gt; של 32 ביט, תאריכים מ-2038 היו קופצים ל-1901 ותוכניות ההשקיה היו משתגעות. עם 64 ביט הכל תקין, והגבול של התוכנה הוא עכשיו 2106. כלומר, שדרוג מערכת ההפעלה הוא גם מה שמציל את התוכנה.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;NTP היה בסדר.&lt;/strong&gt; לפרוטוקול NTP יש גלגול משלו ב-2036, אז ביקשתי מ-Claude לבדוק גם אותו. Claude כתב שרת NTP מזויף שמגיש תאריכים מ-2036 ו-2038. מה ש-Claude מצא: ה-ntp הישן של Jessie דווקא טיפל בזה נכון. מי שנכשל היה ה-sntp המובנה של macOS, שחשב שהזמן הוא בערך 126 שנה אחורה, ב-1900. החוליה החלשה הייתה &lt;code&gt;time_t&lt;/code&gt;, לא הסנכרון.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;אז עכשיו אפשר לישון בשקט?&lt;/h2&gt;
+&lt;p&gt;עד 2106, לפחות מבחינת מחשב ההשקיה. ובכל זאת, הלקח מ-2017 עדיין תקף: השדרוג הזה עבד כי מדובר בלינוקס פתוח, שמישהו (תודה, דביאן) טרח לעשות בו את העבודה הקשה, ושאפשר להתקין עליו מערכת חדשה ולקמפל קוד מקור. כמה מהמכשירים המחוברים בבית שלכם יקבלו עדכון כזה עד 2038?&lt;/p&gt;
+&lt;p&gt;השעון ממשיך לתקתק…&lt;/p&gt;
+&lt;figure class=&quot;text-center p-4 border-slate-600	border-2&quot;&gt;
+&lt;pre class=&quot;to-be-replaced-by-time-ticker text-2xl&quot;&gt;
+&lt;/pre&gt;
+&lt;/figure&gt;
+&lt;p&gt;&lt;em&gt;ומי כתב את הפוסט? קלוד כמובן (עם עריכה קלה שלי). ב-2038 הוא כבר לא יצטרך אותי. את הכרטיס יחליף קלוד בוט לפני שהוא יוצא לכסח את הדשא.&lt;/em&gt;&lt;/p&gt;
+</content>
     </entry>
 </feed>
