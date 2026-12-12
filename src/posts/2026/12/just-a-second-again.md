@@ -1,7 +1,7 @@
 ---
 title: 'רק שניה, שוב'
 date: '2026-12-12T15:00:00.000+02:00'
-status: draft
+status: publish
 author: יהודה
 type: post
 path: just-a-second-again
