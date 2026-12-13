@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>A Simple Blog</title>
+  <subtitle>My world is as narrow as U+200A</subtitle>
+  <link href="https://yehudab.com/en/feed.xml" rel="self"/>
+  <link href="https://yehudab.com/en/"/>
+  <updated>2026-12-12T13:00:00Z</updated>
+  <id>https://yehudab.com/en/</id>
+  <author>
+    <name>Yehuda Bar Nir</name>
+  </author>
+    
+    <entry>
+      <title>Just a second</title>
+      <link href="https://yehudab.com/en/blog/2017/07/just-a-second/"/>
+      <updated>2017-07-01T08:28:09Z</updated>
+      <id>https://yehudab.com/en/blog/2017/07/just-a-second/</id>
+      <content type="html">&lt;p&gt;&lt;strong&gt;Update (2026):&lt;/strong&gt; I finally got the sprinkler Pi ready for 2038, and it didn&#39;t take a 64-bit CPU. The whole story is in &lt;a href=&quot;https://yehudab.com/en/blog/2026/12/just-a-second-again/&quot;&gt;Just a second, again&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Just one second separates 03:14:07 from 03:14:08 on January 19, 2038. That shouldn&#39;t matter to anyone. But if you&#39;re a Unix and time geek like me, that date should set off alarm bells right away.&lt;/p&gt;
+&lt;p&gt;Why? Because at that second, exactly 2,147,483,648 (2³¹) seconds will have passed since 00:00:00 on January 1, 1970. And a 32-bit Linux machine can&#39;t represent that time.&lt;/p&gt;
+&lt;p&gt;Try running this on the nearest Linux machine:&lt;/p&gt;
+&lt;pre class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;token function&quot;&gt;date&lt;/span&gt; &lt;span class=&quot;token parameter variable&quot;&gt;--date&lt;/span&gt;&lt;span class=&quot;token operator&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;token string&quot;&gt;&#39;@2147483647&#39;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Or this on BSD-based systems (like macOS):&lt;/p&gt;
+&lt;pre class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;token function&quot;&gt;date&lt;/span&gt; &lt;span class=&quot;token parameter variable&quot;&gt;-r&lt;/span&gt; &lt;span class=&quot;token number&quot;&gt;2147483647&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;That should work fine. But add one more second (change the 7 to an 8), and you might see something like this:&lt;/p&gt;
+&lt;figure&gt;&lt;img src=&quot;https://yehudab.com/img/2017/07/Unix-date-32-bit.jpg&quot; alt=&quot;2038 on 32 bit Linux &quot; /&gt;&lt;figcaption aria-hidden=&quot;true&quot;&gt;2038 on 32 bit Linux &lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;On a 64-bit machine, on the other hand, you get the right answer:&lt;/p&gt;
+&lt;figure&gt;&lt;img src=&quot;https://yehudab.com/img/2017/07/Unix-date-64-bit.jpg&quot; alt=&quot;2038 on 64 bit Linux &quot; /&gt;&lt;figcaption aria-hidden=&quot;true&quot;&gt;2038 on 64 bit Linux &lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;So why bring this up now, and why should I care about something that&#39;s more than 20 years away?&lt;/p&gt;
+&lt;p&gt;First, because time flies. 20 years sounds like a lot, but look around the room and you&#39;ll spot plenty of appliances that have been running for 20 years or more. Add the fact that nearly every device today, from light bulbs to TVs, is connected to the internet, and every new gadget bought today could be another time bomb being set. And that&#39;s before we get to planes, hospitals, cars (would you get into a self-driving car in 2038?), traffic lights and elevators.&lt;/p&gt;
+&lt;p&gt;The first screenshot above, for example, was taken on the Raspberry Pi that runs the sprinkler system in my garden.&lt;/p&gt;
+&lt;figure&gt;&lt;img src=&quot;https://yehudab.com/img/2017/07/raspberry-pi-open-sprinkler.jpg&quot; alt=&quot;Raspberry Pi with Open Sprinkler &quot; /&gt;&lt;figcaption aria-hidden=&quot;true&quot;&gt;Raspberry Pi with Open Sprinkler &lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;Will it make it to 2038? Maybe. So far I&#39;ve replaced my sprinkler controller about once every 10 years. The first one died when its battery leaked. The second still worked, but I wanted one I could program over the network instead of through a clunky control panel. Luckily, January 19 falls in winter, so I&#39;ll have a few good months to find a replacement if I need one.&lt;/p&gt;
+&lt;p&gt;And why is this on my mind right now? Because tomorrow (July 2, 2017) the seconds counter passes 1.499 billion, and two weeks later (July 14) it passes 1.5 billion.&lt;/p&gt;
+&lt;p&gt;The clock is ticking…&lt;/p&gt;
+&lt;figure class=&quot;text-center p-4 border-slate-600	border-2&quot;&gt;
+&lt;pre class=&quot;to-be-replaced-by-time-ticker text-2xl&quot;&gt;
+&lt;/pre&gt;
+&lt;/figure&gt;
+</content>
+    </entry>
+    
+    <entry>
+      <title>Just a second, again</title>
+      <link href="https://yehudab.com/en/blog/2026/12/just-a-second-again/"/>
+      <updated>2026-12-12T13:00:00Z</updated>
+      <id>https://yehudab.com/en/blog/2026/12/just-a-second-again/</id>
+      <content type="html">&lt;p&gt;Almost a decade ago I wrote &lt;a href=&quot;https://yehudab.com/en/blog/2017/07/just-a-second/&quot;&gt;a post about the second&lt;/a&gt; that comes after 03:14:07 on January 19, 2038. That&#39;s when the Unix seconds counter passes 2³¹, and 32-bit Linux machines lose track of time. My example was the Raspberry Pi that runs the sprinklers in my garden, and I wondered whether it would make it to 2038.&lt;/p&gt;
+&lt;p&gt;The Pi itself is alive and well in 2026, and shows no sign of quitting. Its operating system is another story. When I wrote that post, the big day was &amp;quot;a little over 20 years&amp;quot; away. Now it&#39;s a little over 11, and the counter is about to pass 1.8 billion.&lt;/p&gt;
+&lt;p&gt;This time I had help. Claude did most of the work at the keyboard, and I handled whatever needed hands, passwords or decisions.&lt;/p&gt;
+&lt;h2&gt;What we were dealing with&lt;/h2&gt;
+&lt;p&gt;I asked Claude to find the Pi on my home network and see what was running on it. Here&#39;s what it found:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;A Raspberry Pi Zero W, with a 32-bit ARMv6 CPU, an OpenSprinkler Pi board on top, and a 4GB SD card that was 91% full.&lt;/li&gt;
+&lt;li&gt;Raspbian 8 &amp;quot;Jessie&amp;quot; from 2017, with kernel 4.4 and glibc 2.19.&lt;/li&gt;
+&lt;li&gt;OpenSprinkler 2.1.7 from April 2017, started by an old init.d script.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;And the test from the old post failed just like it did back then:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;$ date --date=&#39;@2147483648&#39;
+date: invalid date &#39;@2147483648&#39;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h2&gt;64 bit? Not quite&lt;/h2&gt;
+&lt;p&gt;The obvious fix is to switch to a 64-bit system. But as Claude pointed out, the Pi Zero W has a 32-bit CPU, so no 64-bit version of Raspberry Pi OS will run on it. I could have replaced the hardware, but it turns out I didn&#39;t need to.&lt;/p&gt;
+&lt;p&gt;The problem was never the CPU. It&#39;s the size of &lt;code&gt;time_t&lt;/code&gt;, the type Linux uses to store time. On 32-bit systems it was 32 bits for years, and changing it breaks compatibility with every library that passes a time value through its API. Debian did it anyway: in the &lt;a href=&quot;https://www.debian.org/releases/trixie/release-notes/whats-new.en.html#bit-time-t-abi-transition&quot;&gt;t64 transition&lt;/a&gt;, it rebuilt hundreds of libraries with a 64-bit &lt;code&gt;time_t&lt;/code&gt;, 32-bit architectures included. The result shipped in Debian 13 &amp;quot;Trixie&amp;quot;, and in the Raspberry Pi OS built on it. So Claude suggested Raspberry Pi OS Lite (32-bit), based on Trixie, and I agreed.&lt;/p&gt;
+&lt;p&gt;Why Jessie and Trixie? Every Debian release is named after a Toy Story character. Jessie is the red-headed cowgirl from Toy Story 2, and Trixie is the blue triceratops from Toy Story 3. So to save my sprinkler computer from the future, we traded a cowgirl for a dinosaur. And Debian&#39;s unstable release is always called Sid, after the kid next door who pulls toys apart. Someone over there really knows how to pick names.&lt;/p&gt;
+&lt;h2&gt;The upgrade&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Backup.&lt;/strong&gt; I put an SSH key on the Pi (that took the old password), and had Claude copy the software folder, the data files and all the logs to my computer.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Export the settings.&lt;/strong&gt; I exported the settings from the OpenSprinkler web interface (Export Configuration). Don&#39;t skip this: the new version of the software can&#39;t read 2.1.7&#39;s settings files.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A new card.&lt;/strong&gt; Claude installed Raspberry Pi Imager, and I used it to write Raspberry Pi OS Lite (32-bit) to a new 32GB high-endurance SD card, with the Wi-Fi and user already set up. The old card stays in a drawer, in case I need to roll back.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A fixed address.&lt;/strong&gt; The Pi kept getting a new IP address after power cuts, so I asked Claude to find out why. It had no reservation on the router, and the router forgets its leases whenever it restarts. Claude added a reservation in the router&#39;s settings.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The swap.&lt;/strong&gt; Claude pulled the logs one last time, stopped the old software and shut the Pi down cleanly. Then I swapped the card and powered it back on.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Test first.&lt;/strong&gt; Before installing anything, I had Claude make sure time really was 64-bit now:&lt;/li&gt;
+&lt;/ol&gt;
+&lt;pre&gt;&lt;code&gt;$ date --date=&#39;@2147483648&#39;
+Tue 19 Jan 03:14:08 UTC 2038
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To see what C programs see, I asked Claude to write &lt;a href=&quot;https://gist.github.com/yehudab/8ad3a1ec248dcf1c755f4a1b8fb8cfe8&quot;&gt;a small test program&lt;/a&gt; that prints the size of &lt;code&gt;time_t&lt;/code&gt; and formats 2³¹−1 and the second after it, and to run it on both systems. On the old Jessie:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;sizeof(time_t) = 4 bytes (32 bits)
+2147483648  -&amp;gt;  Fri 13 Dec 1901 20:45:52 UTC
+FAIL
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;So one second after 2038, it&#39;s December 1901. And on the new Trixie:&lt;/p&gt;
+&lt;figure&gt;&lt;img src=&quot;https://yehudab.com/img/2026/12/y2k38-64-bit-sprinkler.png&quot; alt=&quot;2038 on 32 bit Linux with 64 bit time_t&quot; /&gt;&lt;figcaption aria-hidden=&quot;true&quot;&gt;2038 on 32 bit Linux with 64 bit time_t&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;As Claude found, Raspbian&#39;s gcc defines &lt;code&gt;_TIME_BITS=64&lt;/code&gt; by default, so anything you compile on the machine gets a 64-bit &lt;code&gt;time_t&lt;/code&gt; for free.&lt;/p&gt;
+&lt;ol start=&quot;7&quot;&gt;
+&lt;li&gt;&lt;strong&gt;The software.&lt;/strong&gt; Claude updated the system, downloaded the source for OpenSprinkler 2.2.1 (from November 2026) and built it on the Pi with &lt;code&gt;build.sh ospi&lt;/code&gt;. The script installs the dependencies, enables I2C, compiles (about 10 minutes on a Pi Zero) and sets up a systemd service.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Import the settings.&lt;/strong&gt; I imported the settings file through the new web interface. For a moment it looked like the watering programs were gone. But when Claude checked the data files, all 9 programs were there: they&#39;re just disabled for the winter, and the interface hides disabled programs. The device password isn&#39;t included in the export (on purpose), so I reset it by hand.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Test the valves.&lt;/strong&gt; I ran each of the 4 valves in use (2 lawns and 2 drip lines) by hand for a minute, and stood in the garden to watch them open. All of them worked.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Restart.&lt;/strong&gt; Finally, Claude checked that everything comes back after a reboot. OpenSprinkler was up again in about 2 minutes, and the phone app connected to the usual address without any changes.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2&gt;What Claude found along the way&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;The software needed it too.&lt;/strong&gt; I asked Claude to check the OpenSprinkler code for 2038 problems. The code stores time as an unsigned &lt;code&gt;uint32_t&lt;/code&gt;, which is good until 2106. But for calendar math it converts to &lt;code&gt;time_t&lt;/code&gt; and calls &lt;code&gt;gmtime&lt;/code&gt;/&lt;code&gt;localtime&lt;/code&gt;. With a 32-bit &lt;code&gt;time_t&lt;/code&gt;, dates in 2038 would have jumped back to 1901 and the watering schedule would have gone haywire. With 64 bits it all works, and the software is good until 2106. So the OS upgrade saves the software too.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;NTP was fine.&lt;/strong&gt; NTP has its own rollover in 2036, so I asked Claude to check that as well. Claude wrote a fake NTP server that hands out dates in 2036 and 2038. Jessie&#39;s old ntp handled it correctly. The one that failed was the sntp built into macOS, which decided it was about 126 years earlier, back in 1900. The weak link was &lt;code&gt;time_t&lt;/code&gt;, not the time sync.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;So can we sleep easy now?&lt;/h2&gt;
+&lt;p&gt;Until 2106, at least as far as the sprinkler computer goes. But the lesson from 2017 holds: this upgrade only worked because it&#39;s open Linux. Someone (thank you, Debian) did the hard work, and I could install a new OS and build the software from source. How many of the connected devices in your home will get an upgrade like this before 2038?&lt;/p&gt;
+&lt;p&gt;The clock keeps ticking…&lt;/p&gt;
+&lt;figure class=&quot;text-center p-4 border-slate-600	border-2&quot;&gt;
+&lt;pre class=&quot;to-be-replaced-by-time-ticker text-2xl&quot;&gt;
+&lt;/pre&gt;
+&lt;/figure&gt;
+&lt;p&gt;&lt;em&gt;So who wrote this post? Claude, of course (with some light editing from me). By 2038 it won&#39;t need me at all: Claude Bot will swap the SD card on its way out to mow the lawn.&lt;/em&gt;&lt;/p&gt;
+</content>
+    </entry>
+</feed>

@@ -923,7 +923,8 @@ $ &lt;span class=&quot;token function&quot;&gt;vi&lt;/span&gt; /otp/webapps/open
       <link href="https://yehudab.com/blog/2017/07/just-a-second/"/>
       <updated>2017-07-01T08:28:09Z</updated>
       <id>https://yehudab.com/blog/2017/07/just-a-second/</id>
-      <content type="html">&lt;p&gt;רק שניה מפרידה בין השעה 03:14:07 ל 03:14:08 בתאריך: 19 בינואר 2038. לכאורה, זה לא צריך לעניין אף אחד. אבל אם אתה יוניקס/טיים גיק כמוני, התאריך הזה מייד אמור להדליק לך נורה אדומה.&lt;br /&gt;
+      <content type="html">&lt;p&gt;&lt;strong&gt;עדכון (2026):&lt;/strong&gt; בסוף הכנתי את מחשב ההשקיה ל-2038, ובלי מעבד 64 ביט. הפרטים בפוסט &lt;a href=&quot;https://yehudab.com/blog/2026/12/just-a-second-again/&quot;&gt;רק שניה, שוב&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;רק שניה מפרידה בין השעה 03:14:07 ל 03:14:08 בתאריך: 19 בינואר 2038. לכאורה, זה לא צריך לעניין אף אחד. אבל אם אתה יוניקס/טיים גיק כמוני, התאריך הזה מייד אמור להדליק לך נורה אדומה.&lt;br /&gt;
 למה? כי בשניה הזאת יעברו בדיוק 2,147,483,648 (או 2 בחזקת 31) שניות מתאריך 1.1.1970 בשעה 00:00:00. מחשב לינוקס בארכיטקטורת 32 ביט לא יכול להציג את הזמן הזה.&lt;br /&gt;
 נסו להריץ את הפקודה הבאה על מחשב הלינוקס הקרוב:&lt;/p&gt;
 &lt;pre class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;token function&quot;&gt;date&lt;/span&gt; &lt;span class=&quot;token parameter variable&quot;&gt;--date&lt;/span&gt;&lt;span class=&quot;token operator&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;token string&quot;&gt;&#39;@2147483647&#39;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
@@ -1806,7 +1807,7 @@ Tabor stands solitary and alone, a giant sentinel above the Plain of Esdraelon. 
       <link href="https://yehudab.com/blog/2026/12/just-a-second-again/"/>
       <updated>2026-12-12T13:00:00Z</updated>
       <id>https://yehudab.com/blog/2026/12/just-a-second-again/</id>
-      <content type="html">&lt;p&gt;לפני כמעט עשור כתבתי &lt;a href=&quot;https://yehudab.com/blog/2017/07/just-a-second/&quot;&gt;פוסט על השניה&lt;/a&gt; שאחרי 03:14:07 ב-19 בינואר 2038, שבה מונה השניות של יוניקס עובר את 2 בחזקת 31, ומחשבי לינוקס של 32 ביט כבר לא יודעים להציג את הזמן. הדוגמה שלי הייתה ה-Raspberry Pi שמפעיל את מערכת ההשקיה בגינה, ושאלתי אם הוא ישרוד עד 2038.&lt;/p&gt;
+      <content type="html">&lt;p&gt;לפני כמעט עשור כתבתי &lt;a href=&quot;https://yehudab.com/blog/2017/07/just-a-second/&quot;&gt;פוסט על השניה&lt;/a&gt; שאחרי 03:14:07 ב-19 בינואר 2038, שבה מונה השניות של יוניקס עובר את 2³¹, ומחשבי לינוקס של 32 ביט כבר לא יודעים להציג את הזמן. הדוגמה שלי הייתה ה-Raspberry Pi שמפעיל את מערכת ההשקיה בגינה, ושאלתי אם הוא ישרוד עד 2038.&lt;/p&gt;
 &lt;p&gt;אז הוא עדיין שורד בשנת 2026 ולא מראה שהוא הולך לשום מקום. מערכת ההפעלה שעליו, לעומת זאת, לא הייתה שורדת עוד הרבה. בזמן שכתבתי את הפוסט הקודם היו &amp;quot;קצת יותר מ-20 שנה&amp;quot; עד התאריך הגורלי. היום נשארו קצת יותר מ-11. המונה יעבור בקרוב את ה-1.8 מיליארד.&lt;/p&gt;
 &lt;p&gt;הפעם לא עשיתי את העבודה לבד. ביקשתי מקלוד לעשות את רוב העבודה מול המחשב, ואני עשיתי את מה שדרש ידיים, סיסמאות או החלטות.&lt;/p&gt;
 &lt;h2&gt;מה היה שם&lt;/h2&gt;
