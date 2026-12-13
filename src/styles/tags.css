@@ -1,5 +1,5 @@
 .tag {
-  @apply inline-block px-4 py-2 ml-2 mb-2 text-xs font-bold rounded-sm lowercase text-meta border border-meta;
+  @apply inline-block px-4 py-2 me-2 mb-2 text-xs font-bold rounded-sm lowercase text-meta border border-meta;
   transition: background-color 200ms ease, color 200ms ease;
 }
 

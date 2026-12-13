@@ -9,8 +9,18 @@ permalink: "blog/{{ page.inputPath | yearMonthFile }}/index.html"
     <div>
         <h1 class="mb-3">{{ title }}</h1>
 
-        {% set numComments = comments[page.fileSlug] | commentsCount %}
+        {#- Comments are on the Hebrew post only: the English one shares its slug, and its readers are sent to the Hebrew post to comment #}
+        {%- set hasComments = lang == "he" %}
+        {%- set numComments = (comments[page.fileSlug] if hasComments) | commentsCount %}
         {%- include 'post-meta.njk' %}
+
+        {%- set translation = collections.all | translationOf(page) %}
+        {%- if translation %}
+        {%- set other = i18n[translation.data.lang] %}
+        <p class="translation-link text-sm mb-4">
+            <a href="{{ translation.url | url }}" hreflang="{{ translation.data.lang }}" lang="{{ translation.data.lang }}" dir="{{ other.dir }}">{{ other.readThisIn }}</a>
+        </p>
+        {%- endif %}
 
         <div class="content post" data-pagefind-body>
             {{ content | safe }}
@@ -23,20 +33,26 @@ permalink: "blog/{{ page.inputPath | yearMonthFile }}/index.html"
             {% endif %}
         </div>
 
+        {%- if hasComments %}
         {%- set postComments = comments[page.fileSlug] | commentsTree %}
         {%- set allowNewComments = date | isCommentable %}
         {%- include 'comments.njk' %}
+        {%- elif translation %}
+        <p class="text-sm mt-8" id="comments">
+            <a href="{{ translation.url | url }}#comments" hreflang="{{ translation.data.lang }}">{{ t.commentsOnTranslation }}</a>
+        </p>
+        {%- endif %}
 
-        {%- set nextPost = collections['postsWithoutDrafts'] | getNextCollectionItem(page) %}
+        {%- set nextPost = collections[t.postsCollection] | getNextCollectionItem(page) %}
         {%- if nextPost %}
-            <p class="uppercase text-xs mt-6">הבא</p>
+            <p class="uppercase text-xs mt-6">{{ t.next }}</p>
             <p class="font-bold mb-2">
                 <a href="{{ nextPost.url | url }}">{{ nextPost.data.title }}</a>
             </p>
         {% endif %}
-        {%- set previousPost = collections['postsWithoutDrafts'] | getPreviousCollectionItem(page) %}
+        {%- set previousPost = collections[t.postsCollection] | getPreviousCollectionItem(page) %}
         {%- if previousPost %}
-            <p class="uppercase text-xs mt-6">הקודם</p>
+            <p class="uppercase text-xs mt-6">{{ t.previous }}</p>
 
             <p class="font-bold">
                 <a href="{{ previousPost.url | url }}">{{ previousPost.data.title }}</a>

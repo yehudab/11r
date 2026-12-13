@@ -17,6 +17,8 @@ import postYear from "./filters/post-year.js";
 import parseSongs from "./filters/parse-songs.js";
 import postsWithSong from "./filters/posts-with-song.js";
 import readingTime from "./filters/reading-time.js";
+import translationOf from "./filters/translation-of.js";
+import i18n from "./src/globals/i18n.js";
 import imageFigures from "./markdown/image-figures.js";
 import { photoEditorMiddleware } from "./tools/trail/photo-editor.js";
 import { THUMBS_DIR } from "./tools/trail/photos.js";
@@ -47,6 +49,10 @@ export default function (config) {
   config.addFilter('parseSongs', parseSongs);
   config.addFilter('postsWithSong', postsWithSong);
   config.addFilter('readingTime', readingTime);
+  config.addFilter('translationOf', translationOf);
+
+  // `t`: the interface text in the page's language (src/globals/i18n.js)
+  config.addGlobalData('eleventyComputed.t', () => (data) => i18n[data.lang] || i18n.he);
 
   config.ignores.add('src/songs/README.md'); // Docs, not a page
 
@@ -93,8 +99,14 @@ export default function (config) {
     )
   );
 
+  // English translations of posts (src/en/posts/), kept out of the Hebrew lists and feed.
+  // Drafts are listed in `npm run dev` only: the 'drafts' preprocessor drops them from builds.
+  config.addCollection('englishPosts', (collection) =>
+    [...collection.getFilteredByGlob('src/en/posts/**/*.md')].filter((post) => !post.data.draft)
+  );
+
   config.addCollection('postsAndPagesWithoutDrafts', (collection) =>
-    [...collection.getFilteredByGlob('src/{post,page}s/**/*.md')].filter(
+    [...collection.getFilteredByGlob(['src/{post,page}s/**/*.md', 'src/en/{post,page}s/**/*.md'])].filter(
       (post) => !post.data.draft && post.data.status === 'publish'
     )
   );

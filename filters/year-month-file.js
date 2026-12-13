@@ -1,5 +1,5 @@
 export default function (fileName) {
-    let matches = fileName.match(/\.\/src\/posts\/(.*)\.md/);
+    let matches = fileName.match(/\.\/src\/(?:en\/)?posts\/(.*)\.md/);
     if (matches) {
         return matches[1];
     }

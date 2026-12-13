@@ -18,9 +18,10 @@
                 <a href="{{ post.url | url }}">{{ post.data.title }}</a>
                 </h4>
 
-                {%- set numComments = comments[post.fileSlug] | commentsCount %}
+                {#- Comments belong to the Hebrew post (see layouts/post.njk) #}
+                {%- set numComments = (comments[post.fileSlug] if post.data.lang == "he") | commentsCount %}
                 {%- if numComments.count > 0 -%}
-                    <a class="block inline float-left mt-2 comments-count mr-2 text-xs" 
+                    <a class="block inline float-end mt-2 comments-count ms-2 text-xs" 
                         href="{{ post.url | url }}#comments"
                         title="{{ numComments.text }}">
                         💬 {{ numComments.count }}
@@ -28,12 +29,12 @@
                 {%- endif -%}
 
                 <div class="text-xs mt-2 created-date" datetime="{{ post.date | dateISO }}">
-                    {{ post.date | dateDisplay }}
+                    {{ post.date | dateDisplay(post.data.lang) }}
                 </div>
 
                 {%-if post.data.excerpt -%}
                 <div class="mt-2 text-md">
-                {{ post.data.excerpt.slice(0, 150) }}&hellip; <a href="{{ post.url | url }}">יש&nbsp;עוד</a>
+                {{ post.data.excerpt.slice(0, 150) }}&hellip; <a href="{{ post.url | url }}">{{ t.more }}</a>
                 </div>
                 {%- endif -%}
             </div>

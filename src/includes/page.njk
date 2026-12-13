@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="{{ lang }}" dir="{{ t.dir }}">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,24 +8,32 @@
     <link rel="canonical" href="{{ site.url }}{{ page.url }}" />
 
     {# Google Schema #}
-    <meta itemprop="name" content="{% if metaTitle %}{{ metaTitle }}{{ ' | '}}{% endif %}{% if title %}{{ title }}{{ ' | '}}{% endif %}{% if site.name %}{{ site.name }}{% endif %}">
-    <meta itemprop="description" content="{% if excerpt %}{{ excerpt }}{% else %}{{ site.description }}{% endif %}">
+    <meta itemprop="name" content="{% if metaTitle %}{{ metaTitle }}{{ ' | '}}{% endif %}{% if title %}{{ title }}{{ ' | '}}{% endif %}{{ t.siteName }}">
+    <meta itemprop="description" content="{% if excerpt %}{{ excerpt }}{% else %}{{ t.siteDescription }}{% endif %}">
 
     {# Twitter #}
-    <meta name="twitter:title" content="{% if metaTitle %}{{ metaTitle }}{{ ' | '}}{% endif %}{% if title %}{{ title }}{{ ' | '}}{% endif %}{% if site.name %}{{ site.name }}{% endif %}">
+    <meta name="twitter:title" content="{% if metaTitle %}{{ metaTitle }}{{ ' | '}}{% endif %}{% if title %}{{ title }}{{ ' | '}}{% endif %}{{ t.siteName }}">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:description" content="{% if excerpt %}{{ excerpt }}{% else %}{{ site.description }}{% endif %}">
+    <meta name="twitter:description" content="{% if excerpt %}{{ excerpt }}{% else %}{{ t.siteDescription }}{% endif %}">
     <meta name="twitter:site" content="{{ site.author.handle }}">
     <meta name="twitter:creator" content="{{ site.author.handle }}">
     <meta name="twitter:image:src" content="{% if ogImage %}{{ site.url }}{{ site.baseUrl }}{{ ogImage }}{% endif %}">
 
     {# Open Graph #}
-    <meta property="og:title" content="{% if metaTitle %}{{ metaTitle }}{{ ' | '}}{% endif %}{% if title %}{{ title }}{{ ' | '}}{% endif %}{% if site.name %}{{ site.name }}{% endif %}">
-    <meta property="og:description" content="{% if excerpt %}{{ excerpt }}{% else %}{{ site.description }}{% endif %}">
+    <meta property="og:title" content="{% if metaTitle %}{{ metaTitle }}{{ ' | '}}{% endif %}{% if title %}{{ title }}{{ ' | '}}{% endif %}{{ t.siteName }}">
+    <meta property="og:description" content="{% if excerpt %}{{ excerpt }}{% else %}{{ t.siteDescription }}{% endif %}">
     <meta property="og:image" content="{% if ogImage %}{{ site.url }}{{ site.baseUrl }}{{ ogImage }}{% else %}{{ site.url }}{{ site.baseUrl }}img/2022/12/blog-image.webp{% endif %}">
     <meta property="og:url" content="{{ site.url }}{{ page.url }}">
-    <meta property="og:site_name" content="{{ site.name }}">
-    <meta property="og:locale" content="he_il">
+    <meta property="og:site_name" content="{{ t.siteName }}">
+    <meta property="og:locale" content="{{ t.ogLocale }}">
+
+    {# The same page in the other language, when it has been translated #}
+    {%- set translation = collections.all | translationOf(page) %}
+    {%- if translation %}
+    <meta property="og:locale:alternate" content="{{ i18n[translation.data.lang].ogLocale }}">
+    <link rel="alternate" hreflang="{{ lang }}" href="{{ site.url }}{{ page.url }}">
+    <link rel="alternate" hreflang="{{ translation.data.lang }}" href="{{ site.url }}{{ translation.url }}">
+    {%- endif %}
     <meta property="og:type" content="website">
 
     <link rel="icon" type="image/x-icon" href="{{ site.baseUrl }}favicon.ico?v=2"/>
@@ -38,7 +46,7 @@
       {% if metaTitle %}{{ metaTitle }}
       {% else %}{{ title }}
       {% endif %}
-      {% if metaTitle or title %} | {% endif %}{{ site.name }}</title>
+      {% if metaTitle or title %} | {% endif %}{{ t.siteName }}</title>
 
     <link rel="stylesheet" href="{{ site.baseUrl }}assets/main.bundle.css">
 

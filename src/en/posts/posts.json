@@ -1,0 +1,4 @@
+{
+    "layout": "post",
+    "permalink": "en/blog/{{ page.inputPath | yearMonthFile }}/index.html"
+}
