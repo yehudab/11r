@@ -100,7 +100,7 @@ hr {
 }
 
 .attribution {
-  @apply text-right -mt-8 text-sm;
+  @apply text-end -mt-8 text-sm;
 }
 
 .attribution::before {
@@ -109,14 +109,8 @@ hr {
 
 .content > blockquote {
   @apply bg-surface rounded-sm;
-  border-right: 0.25rem solid var(--color-meta);
-  margin: 1.5em 1.5em;
-  padding: 0.5em 1em;
-}
-
-.content > blockquote[dir=ltr] {
-  border-right: none;
-  border-left: 0.25rem solid var(--color-meta);
+  /* The start side follows the quote's own dir, so an LTR quote in a Hebrew post gets it on the left */
+  border-inline-start: 0.25rem solid var(--color-meta);
   margin: 1.5em 1.5em;
   padding: 0.5em 1em;
 }
@@ -152,7 +146,7 @@ hr {
 
 .content > ol > li,
 .content > ul > li {
-  @apply text-lg mr-8 pr-2;
+  @apply text-lg ms-8 ps-2;
 }
 
 .content > p {
@@ -288,7 +282,7 @@ hr {
 .summary-table th {
   font-size: 1.25rem;
   line-height: 1.75rem;
-  text-align: right;
+  text-align: start;
   color: var(--color-heading);
   padding: 1px;
 }

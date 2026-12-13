@@ -8,7 +8,7 @@
 
 .comments ol > li,
 .comments ul > li  {
-  @apply text-lg mr-8 pr-2;
+  @apply text-lg ms-8 ps-2;
 }
 
 .comments {
@@ -72,10 +72,10 @@ li .comments-form .comment-form-hint {
 }
 
 .comments-form h2 {
-  @apply float-right;
+  @apply float-start;
 }
 .comments-form a.cancel-comment {
-  @apply float-left block font-normal pt-3 mt-3;
+  @apply float-end block font-normal pt-3 mt-3;
 }
 .comment-new .comments-form a.cancel-comment {
   @apply invisible;

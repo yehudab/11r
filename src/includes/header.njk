@@ -5,9 +5,9 @@
       {#- Pages with their own <h1> title render the site name as plain text #}
       {%- set siteTitleTag = "p" if (layout == "post" or hasOwnTitle) else "h1" %}
       <{{ siteTitleTag }} class="site-title">
-        <a href="{{ site.baseUrl }}">{{ site.name }}</a>
+        <a href="{{ t.home | url }}">{{ t.siteName }}</a>
       </{{ siteTitleTag }}>
-      <p class="site-description">{{ site.description }}</p>
+      <p class="site-description">{{ t.siteDescription }}</p>
     </div>
 
     <!-- Hamburger Button -->
@@ -19,15 +19,11 @@
 
     <!-- Navigation Links -->
     <ul id="menu" class="hidden flex-col md:flex md:flex-row sm:w-1/4 w-full mt-6 md:mt-0 md:justify-between justify-evenly">
-      <li>
-        <a href="{{ site.baseUrl }}blog/about" class="block md:inline-block">אודות</a>
+      {%- for item in t.nav %}
+      <li{% if item.lang %} lang="{{ item.lang }}" dir="{{ i18n[item.lang].dir }}"{% endif %}>
+        <a href="{{ site.baseUrl }}{{ item.href }}"{% if item.lang %} hreflang="{{ item.lang }}"{% endif %} class="block md:inline-block">{{ item.label }}</a>
       </li>
-      <li>
-        <a href="{{ site.baseUrl }}archive" class="block md:inline-block">ארכיון</a>
-      </li>
-      <li>
-        <a href="{{ site.baseUrl }}blog/search" class="block md:inline-block">חיפוש</a>
-      </li>
+      {%- endfor %}
     </ul>
   </nav>
 </header>

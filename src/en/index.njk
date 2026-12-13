@@ -1,0 +1,21 @@
+---
+pagination:
+  data: collections.englishPosts
+  size: 6
+  alias: posts
+  reverse: true
+permalink: "/en/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber + 1 }}/{% endif %}"
+---
+
+{% extends 'page.njk' %}
+
+{% block head %}
+    <link rel="alternate" type="application/atom+xml" href="{{ site.baseUrl }}en/feed.xml" title="{{ t.siteName }}">
+{% endblock %}
+
+{% block body %}
+  {% include "posts.njk" %}
+
+  {% include "nav.njk" %}
+
+{% endblock %}

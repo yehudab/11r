@@ -1,0 +1,60 @@
+// The site's interface text, per language. Templates read the current page's strings as `t`
+// (set from the page's `lang` in .eleventy.js), or another language's as `i18n.<lang>`.
+import site from "./site.js";
+
+export default {
+  he: {
+    dir: "rtl",
+    ogLocale: "he_IL",
+    siteName: site.name,
+    siteDescription: site.description,
+    home: "/",
+    postsCollection: "postsWithoutDrafts",
+    nav: [
+      { href: "blog/about", label: "אודות" },
+      { href: "archive", label: "ארכיון" },
+      { href: "blog/search", label: "חיפוש" },
+    ],
+    writtenOn: "נכתב ב",
+    lastUpdate: "עדכון אחרון:",
+    next: "הבא",
+    previous: "הקודם",
+    more: "יש עוד",
+    pageNext: "לדף הקודם",
+    pagePrevious: "לדף הבא",
+    pageFirst: "לדף הראשון",
+    pageLast: "לדף האחרון",
+    pageOf: (n, total) => `(דף ${n} מתוך ${total})`,
+    accessible: "אתר נגיש",
+    accessibilityStatement: "הצהרת נגישות",
+    followMe: "אפשר לעקוב אחרי ב",
+    // Shown on the *other* language's page, so it is written in this language
+    readThisIn: "לקריאת הפוסט בעברית",
+  },
+  en: {
+    dir: "ltr",
+    ogLocale: "en_US",
+    siteName: "A Simple Blog",
+    siteDescription: "My world is as narrow as U+200A",
+    home: "/en/",
+    postsCollection: "englishPosts",
+    nav: [
+      { href: "", label: "בעברית", lang: "he" },
+    ],
+    writtenOn: "Written on ",
+    lastUpdate: "last updated:",
+    next: "Next",
+    previous: "Previous",
+    more: "read more",
+    pageNext: "Older posts",
+    pagePrevious: "Newer posts",
+    pageFirst: "First page",
+    pageLast: "Last page",
+    pageOf: (n, total) => `(page ${n} of ${total})`,
+    accessible: "Accessible site",
+    accessibilityStatement: "accessibility statement (Hebrew)",
+    followMe: "Follow me on ",
+    readThisIn: "Read this post in English",
+    commentsOnTranslation: "Comments are on the Hebrew version of this post",
+  },
+};

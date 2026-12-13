@@ -1,0 +1,37 @@
+---json
+{
+  "permalink": "/en/feed.xml",
+  "eleventyExcludeFromCollections": true,
+  "metadata": {
+    "url": "https://yehudab.com/en/",
+    "feedUrl": "https://yehudab.com/en/feed.xml",
+    "author": {
+      "name": "Yehuda Bar Nir"
+    }
+  }
+}
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>{{ t.siteName }}</title>
+  <subtitle>{{ t.siteDescription }}</subtitle>
+  <link href="{{ metadata.feedUrl }}" rel="self"/>
+  <link href="{{ metadata.url }}"/>
+  {%- if collections.englishPosts.length %}
+  <updated>{{ collections.englishPosts | getNewestCollectionItemDate | dateToRfc3339 }}</updated>
+  {%- endif %}
+  <id>{{ metadata.url }}</id>
+  <author>
+    <name>{{ metadata.author.name }}</name>
+  </author>
+  {%- for post in collections.englishPosts %}
+    {% set absolutePostUrl %}{{ post.url | url | absoluteUrl(metadata.url) }}{% endset %}
+    <entry>
+      <title>{{ post.data.title }}</title>
+      <link href="{{ absolutePostUrl }}"/>
+      <updated>{{ post.date | dateToRfc3339 }}</updated>
+      <id>{{ absolutePostUrl }}</id>
+      <content type="html">{{ post.templateContent | htmlToAbsoluteUrls(absolutePostUrl) }}</content>
+    </entry>
+  {%- endfor %}
+</feed>
